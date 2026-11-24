@@ -68,8 +68,12 @@ export default function Navbar() {
           }}
           className="pointer-events-auto flex items-center gap-2.5 p-1.5 md:p-2 pr-4 bg-[#EFECE6] border-2 border-[#0A0A0B] rounded-full brutal-shadow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all group"
         >
-          <div className="d w-8 h-8 md:w-9 md:h-9 rounded-full bg-[#E3242B] text-white flex items-center justify-center text-xs md:text-sm tracking-tighter">
-            PA
+          <div className="w-8 h-8 md:w-9 md:h-9 rounded-full overflow-hidden border-2 border-[#0A0A0B] bg-[#0A0A0B] flex-shrink-0">
+            <img
+              src="/profile.png"
+              alt="Praise Adesina"
+              className="w-full h-full object-cover object-top"
+            />
           </div>
           <div className="flex flex-col gap-0.5">
             <span className="d text-xs md:text-[13px] leading-none text-[#0A0A0B]">
@@ -109,7 +113,10 @@ export default function Navbar() {
           
           {/* Open to Collabs Pill */}
           <div className="hidden lg:flex items-center gap-2 px-4 py-2.5 bg-[#EFECE6] border-2 border-[#0A0A0B] rounded-full brutal-shadow font-mono text-[10px] font-bold tracking-[0.06em] text-[#0A0A0B]">
-            <span className="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse" />
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#16A34A] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#16A34A]" />
+            </span>
             <span>OPEN TO COLLABS</span>
           </div>
 

@@ -6,8 +6,9 @@ export default function Wins() {
   const stubs = [
     {
       num: 'WIN 01 · 2026',
-      place: '2nd place',
-      desc: 'ILP Hackathon Nigeria — Paylance, a 4-person team',
+      place: '1st place 🏆',
+      title: 'Interledger Hackathon',
+      desc: 'Open Payments Conference — Paylance (for visually impaired people), accessible financial protocols',
       no: 'NO. 0001',
       bg: '#0A0A0B',
       color: '#FFFFFF',
@@ -18,8 +19,9 @@ export default function Wins() {
     },
     {
       num: 'WIN 02 · 2026',
-      place: '200+ live',
-      desc: 'OyaSpray on an Interledger community call',
+      place: '2nd place 🥈',
+      title: 'CU-NextGen Hackathon',
+      desc: 'Paylance for Freelancers — AI milestone escrow verification & cross-border settlements',
       no: 'NO. 0002',
       bg: '#E3242B',
       color: '#FFFFFF',
@@ -30,8 +32,9 @@ export default function Wins() {
     },
     {
       num: 'WIN 03 · 2026',
-      place: '3rd Runner-Up',
-      desc: 'KORA Hackathon 2.0 — Afrizend freelance wallet',
+      place: 'Finalist 🎖️',
+      title: 'Kora Hackathon',
+      desc: 'Afrizend — Pan-African freelance multi-currency wallet & dynamic FX settlement engine',
       no: 'NO. 0003',
       bg: '#FFFFFF',
       color: '#0A0A0B',
@@ -42,8 +45,9 @@ export default function Wins() {
     },
     {
       num: 'WIN 04 · 2025',
-      place: 'Finalist',
-      desc: 'Bank of America / SEO Africa Scholar Selection',
+      place: 'Finalist & Scholar',
+      title: 'Bank of America / SEO Africa',
+      desc: 'Pan-African Technical Fellowship & Scholar Selection in High-Performance Technology',
       no: 'NO. 0004',
       bg: '#FFFFFF',
       color: '#0A0A0B',
@@ -100,44 +104,53 @@ export default function Wins() {
               <span className="absolute -left-4 top-[calc(50%-16px)] w-8 h-8 rounded-full bg-[#EFECE6] border-2 border-[#0A0A0B] z-10" />
               <span className="absolute -right-4 top-[calc(50%-16px)] w-8 h-8 rounded-full bg-[#EFECE6] border-2 border-[#0A0A0B] z-10" />
 
-              {/* Main Info Left Body */}
-              <div className="flex-1 min-w-0 p-6 sm:p-8 pl-8 flex flex-col justify-between">
-                <span className="m text-[10px] tracking-[0.1em] font-bold opacity-90">
-                  {stub.num}
-                </span>
+              {/* Main Ticket Area */}
+              <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between relative">
+                <div className="flex items-center justify-between">
+                  <span className="m text-[10px] tracking-[0.08em] font-bold opacity-80 uppercase">
+                    {stub.num}
+                  </span>
+                  <span className="m text-[9px] tracking-widest font-bold px-2 py-0.5 border border-current rounded">
+                    VERIFIED
+                  </span>
+                </div>
 
-                <div className="flex flex-col gap-2">
-                  <span className="d text-2xl sm:text-4xl lg:text-[38px] leading-[0.95]">
+                <div>
+                  <div className="d text-3xl sm:text-4xl lg:text-[44px] leading-none mb-1">
                     {stub.place}
-                  </span>
-                  <span className="s text-base sm:text-xl lg:text-[22px] leading-[1.15] opacity-90">
-                    {stub.desc}
-                  </span>
+                  </div>
+                  <div className="m text-xs sm:text-[13px] font-bold opacity-90 leading-tight">
+                    {stub.title}
+                  </div>
+                </div>
+
+                <div className="m text-xs opacity-75 line-clamp-2 leading-[1.4]">
+                  {stub.desc}
                 </div>
               </div>
 
-              {/* Vertical Dashed Tear Line */}
+              {/* Dashed Tear Line */}
               <div
                 style={{ borderColor: stub.dashed }}
-                className="w-0 border-l-2 border-dashed my-3.5"
+                className="w-0 border-r-2 border-dashed opacity-50 relative my-3"
               />
 
-              {/* Right Ticket Stub: ADMIT ONE, Barcode, Serial Number */}
-              <div className="w-[110px] sm:w-[150px] flex-none p-4 sm:p-6 flex flex-col justify-between items-stretch">
-                <span className="m text-[9px] sm:text-[10px] tracking-[0.1em] font-bold text-center opacity-85">
-                  ADMIT ONE
+              {/* Tear-Off Stub with Barcode */}
+              <div className="w-[85px] sm:w-[100px] flex-none p-4 flex flex-col justify-between items-center text-center">
+                <span className="m text-[8px] sm:text-[9px] font-bold tracking-[0.08em] opacity-80">
+                  {stub.no}
                 </span>
 
-                {/* Vertical Barcode Graphic */}
+                {/* Repeating Linear-Gradient Barcode */}
                 <div
                   style={{
-                    background: `repeating-linear-gradient(90deg, ${stub.barcode} 0 2px, transparent 2px 5px, ${stub.barcode} 5px 6px, transparent 6px 10px, ${stub.barcode} 10px 14px, transparent 14px 16px)`,
+                    backgroundImage: `repeating-linear-gradient(90deg, ${stub.barcode} 0 2px, transparent 2px 4px, ${stub.barcode} 4px 5px, transparent 5px 8px, ${stub.barcode} 8px 11px, transparent 11px 13px)`,
                   }}
-                  className="h-14 sm:h-[72px] w-full my-auto"
+                  className="w-12 sm:w-14 h-16 opacity-85"
                 />
 
-                <span className="m text-[9px] sm:text-[10px] tracking-[0.1em] font-bold text-center opacity-80">
-                  {stub.no}
+                <span className="m text-[7px] font-bold tracking-widest opacity-60">
+                  ADMIT ONE
                 </span>
               </div>
             </div>

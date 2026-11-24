@@ -3,18 +3,23 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import confetti from 'canvas-confetti';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { PORTFOLIO_DATA } from '../../data/portfolio';
 
 export default function Hero() {
   const [clickedMascot, setClickedMascot] = useState(false);
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
 
+  // Scroll-linked dynamic rotation for the cards fan
+  const { scrollY } = useScroll();
+  const cardScrollRot = useTransform(scrollY, [0, 500], [0, 20]);
+
   const triggerConfetti = (e: React.MouseEvent) => {
     e.stopPropagation();
     setClickedMascot(true);
     confetti({
-      particleCount: 100,
-      spread: 80,
+      particleCount: 110,
+      spread: 85,
       origin: { y: 0.45 },
       colors: ['#E3242B', '#0A0A0B', '#FFFFFF', '#FFD700'],
     });
@@ -40,8 +45,13 @@ export default function Hero() {
       <span className="m absolute left-6 top-[560px] text-xl font-bold text-neutral-400 pointer-events-none hidden lg:block">+</span>
       <span className="m absolute right-6 top-[560px] text-xl font-bold text-neutral-400 pointer-events-none hidden lg:block">+</span>
 
-      {/* Top Metadata Row */}
-      <div className="max-w-[1344px] mx-auto w-full px-4 lg:px-0 lg:absolute lg:top-[112px] lg:left-1/2 lg:-translate-x-1/2 flex flex-col sm:flex-row items-start justify-between gap-4 z-10">
+      {/* Top Metadata Row (Animated on Page Load) */}
+      <motion.div
+        initial={{ opacity: 0, y: -25 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        className="max-w-[1344px] mx-auto w-full px-4 lg:px-0 lg:absolute lg:top-[112px] lg:left-1/2 lg:-translate-x-1/2 flex flex-col sm:flex-row items-start justify-between gap-4 z-10"
+      >
         <div className="d text-3xl sm:text-4xl lg:text-[40px] leading-[0.95] text-[#0A0A0B]">
           Welcome<br />to my
         </div>
@@ -58,13 +68,21 @@ export default function Hero() {
           <span>CS UNDERGRAD · OTA, NG</span>
           <span className="d text-2xl lg:text-[32px] leading-none text-[#0A0A0B] mt-0.5">2026</span>
         </div>
-      </div>
+      </motion.div>
 
       {/* Headline Stack with Offset Red Block, Echo Layer & Interactive Avatar 'O' */}
-      <div className="relative max-w-[1344px] mx-auto w-full px-4 lg:px-0 my-10 lg:my-0 lg:absolute lg:top-[236px] lg:left-1/2 lg:-translate-x-1/2 lg:h-[300px] flex flex-col items-center justify-center">
-        
-        {/* Accent Red Rectangle Anchor Behind T/F */}
-        <div
+      <motion.div
+        initial={{ opacity: 0, y: 35 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+        className="relative max-w-[1344px] mx-auto w-full px-4 lg:px-0 my-10 lg:my-0 lg:absolute lg:top-[236px] lg:left-1/2 lg:-translate-x-1/2 lg:h-[300px] flex flex-col items-center justify-center"
+      >
+        {/* Accent Red Rectangle Anchor: Dropdown load animation behind R/T/F */}
+        <motion.div
+          initial={{ scaleY: 0 }}
+          animate={{ scaleY: 1 }}
+          style={{ originY: 0 }}
+          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
           className="absolute left-[26%] sm:left-[27%] lg:left-[352px] -top-6 w-28 sm:w-36 lg:w-[200px] h-full sm:h-[110%] lg:h-[340px] bg-[#E3242B] -z-10 pointer-events-none"
           aria-hidden="true"
         />
@@ -85,8 +103,26 @@ export default function Hero() {
           <span>T</span>
           <span>F</span>
 
-          {/* Interactive 'O': 176px x 176px Avatar Circle with Click Interaction */}
+          {/* Interactive 'O': Circular Avatar with Little Tilted Red Crown */}
           <span className="relative inline-flex items-center justify-center align-middle mx-1 lg:mx-0">
+            
+            {/* Little Tilted Red Crown Perched on Praise's Head */}
+            <div className="absolute -top-5 -right-2 sm:-top-7 sm:-right-2 lg:-top-9 lg:right-1 z-30 pointer-events-none transform rotate-[16deg] filter drop-shadow-[2px_2px_0px_#0A0A0B]">
+              <svg width="48" height="38" viewBox="0 0 54 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M4 36L8 10L21 24L27 4L33 24L46 10L50 36H4Z"
+                  fill="#E3242B"
+                  stroke="#0A0A0B"
+                  strokeWidth="3"
+                  strokeLinejoin="round"
+                />
+                <circle cx="8" cy="10" r="3.5" fill="#FFE500" stroke="#0A0A0B" strokeWidth="2" />
+                <circle cx="27" cy="4" r="4" fill="#FFE500" stroke="#0A0A0B" strokeWidth="2" />
+                <circle cx="46" cy="10" r="3.5" fill="#FFE500" stroke="#0A0A0B" strokeWidth="2" />
+                <path d="M6 36H48" stroke="#0A0A0B" strokeWidth="3" />
+              </svg>
+            </div>
+
             <button
               type="button"
               onClick={triggerConfetti}
@@ -99,6 +135,7 @@ export default function Hero() {
                 src="/profile.png"
                 alt="Praise Adesina"
                 fill
+                priority
                 className="object-cover scale-105 group-hover:scale-115 transition-transform"
               />
             </button>
@@ -120,14 +157,19 @@ export default function Hero() {
         <div className="m hidden lg:block absolute left-0 top-[250px] text-[10px] tracking-[0.08em] font-bold text-neutral-600">
           PRAISE ADESINA
         </div>
-      </div>
+      </motion.div>
 
-      {/* Card Fan (Bottom Center Arc): transform-origin: 50% 560px */}
-      <div className="relative lg:absolute lg:left-[360px] lg:right-[360px] lg:bottom-0 h-[250px] overflow-hidden my-6 lg:my-0 flex items-center justify-center">
+      {/* Card Fan (Bottom Center Arc): transform-origin: 50% 560px with Scroll-Linked Rotation */}
+      <motion.div
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        className="relative lg:absolute lg:left-[360px] lg:right-[360px] lg:bottom-0 h-[250px] overflow-hidden my-6 lg:my-0 flex items-center justify-center"
+      >
         {cards.map((card, idx) => {
           const isHovered = hoveredCard === idx;
           return (
-            <div
+            <motion.div
               key={card.num}
               onMouseEnter={() => setHoveredCard(idx)}
               onMouseLeave={() => setHoveredCard(null)}
@@ -136,12 +178,15 @@ export default function Hero() {
                 color: card.color,
                 top: `${card.top}px`,
                 transformOrigin: '50% 560px',
-                transform: isHovered
-                  ? `rotate(${card.rot}deg) translateY(-24px) scale(1.05)`
-                  : `rotate(${card.rot}deg)`,
+                rotate: card.rot,
                 zIndex: isHovered ? 20 : idx + 1,
-                transition: 'transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease',
               }}
+              animate={
+                isHovered
+                  ? { y: -24, scale: 1.05 }
+                  : { y: 0, scale: 1 }
+              }
+              transition={{ duration: 0.25, ease: [0.2, 0.8, 0.2, 1] }}
               className="absolute left-[calc(50%-75px)] w-[150px] h-[210px] box-border p-3 border-2 border-[#0A0A0B] rounded-[14px] brutal-shadow flex flex-col justify-start gap-2.5 cursor-pointer select-none"
             >
               <span className="m text-[9px] tracking-[0.08em] font-bold opacity-80">
@@ -150,13 +195,18 @@ export default function Hero() {
               <span className="d text-[22px] leading-[0.95]">
                 {card.title}
               </span>
-            </div>
+            </motion.div>
           );
         })}
-      </div>
+      </motion.div>
 
-      {/* Editorial Bio Bottom-Left */}
-      <div className="max-w-[1344px] mx-auto w-full px-4 lg:px-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:bottom-14 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 z-20 pointer-events-none">
+      {/* Editorial Bio Bottom-Left & Stacked CTAs Bottom-Right */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.85, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        className="max-w-[1344px] mx-auto w-full px-4 lg:px-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:bottom-14 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 z-20 pointer-events-none"
+      >
         <p className="s text-xl sm:text-2xl lg:text-[26px] leading-[1.15] text-[#0A0A0B] max-w-[340px] m-0 pointer-events-auto">
           Computer Science student at Covenant University — turning half-formed ideas into{' '}
           <span className="text-[#E3242B] underline decoration-2 decoration-[#0A0A0B]">
@@ -179,7 +229,7 @@ export default function Hero() {
             SAY HI ↗
           </a>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }
