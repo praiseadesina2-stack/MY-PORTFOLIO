@@ -1,0 +1,263 @@
+@import 'lenis/dist/lenis.css';
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-paper: #EFECE6;
+  --bg-ink: #0A0A0B;
+  --accent: #E3242B;
+  --accent-muted: #E3242B20;
+  --border-ink-color: #0A0A0B;
+  --border-ink: 2px solid var(--border-ink-color);
+  --shadow-offset: 3px 3px 0px #0A0A0B;
+  --shadow-offset-lg: 6px 6px 0px #0A0A0B;
+  --shadow-red: 6px 6px 0px #E3242B;
+
+  --font-display: 'Archivo Black', 'Arial Black', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-handwritten: 'Caveat', cursive;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* Do NOT set scroll-behavior: smooth here because Lenis handles smooth scrolling via rAF */
+  background-color: var(--bg-paper);
+  color: var(--bg-ink);
+  font-family: var(--font-mono), monospace;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: var(--bg-paper);
+  color: var(--bg-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 32px Drafting Grid matching index.html */
+.drafting-grid {
+  background-color: var(--bg-paper);
+  background-image: 
+    linear-gradient(rgba(10, 10, 11, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 10, 11, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.drafting-grid-dark {
+  background-color: var(--bg-ink);
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.drafting-grid-red {
+  background-color: var(--accent);
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Corner '+' Crosshair Registration Mark Pattern */
+.crosshair-corners {
+  position: relative;
+}
+.crosshair-corners::before {
+  content: "+";
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: rgba(10, 10, 11, 0.3);
+  pointer-events: none;
+}
+.crosshair-corners::after {
+  content: "+";
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: rgba(10, 10, 11, 0.3);
+  pointer-events: none;
+}
+
+/* Typography styles matching index.html */
+.d {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+}
+
+.s {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.m {
+  font-family: var(--font-mono);
+}
+
+.h {
+  font-family: var(--font-handwritten);
+}
+
+/* Outlined Typography Echo */
+.text-outline-ink {
+  -webkit-text-stroke: 2px rgba(10, 10, 11, 0.45);
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.text-outline-paper {
+  -webkit-text-stroke: 2px var(--bg-paper);
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Pulse Keyframes matching index.html */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(227, 36, 43, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgba(227, 36, 43, 0);
+  }
+}
+
+.pulse-node {
+  animation: pulse 1.6s ease-out infinite;
+}
+
+/* Hard Offset Shadows */
+.brutal-shadow {
+  box-shadow: 3px 3px 0px #0A0A0B;
+}
+
+.brutal-shadow-md {
+  box-shadow: 4px 4px 0px #0A0A0B;
+}
+
+.brutal-shadow-lg {
+  box-shadow: 6px 6px 0px #0A0A0B;
+}
+
+.brutal-shadow-red {
+  box-shadow: 6px 6px 0px var(--accent);
+}
+
+.brutal-shadow-red-sm {
+  box-shadow: 3px 3px 0px var(--accent);
+}
+
+.brutal-shadow-white {
+  box-shadow: 4px 4px 0px #FFFFFF;
+}
+
+/* Neo-Brutalist Buttons & Pills */
+.brutal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 14px 22px;
+  border: 2px solid #0A0A0B;
+  border-radius: 999px;
+  box-shadow: 4px 4px 0px #0A0A0B;
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+  cursor: pointer;
+  user-select: none;
+}
+
+.brutal-btn:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 5px 5px 0px #0A0A0B;
+}
+
+.brutal-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #0A0A0B;
+}
+
+.brutal-btn-accent {
+  background-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.brutal-btn-ink {
+  background-color: #0A0A0B;
+  color: #FFFFFF;
+}
+
+.brutal-btn-paper {
+  background-color: var(--bg-paper);
+  color: #0A0A0B;
+}
+
+/* Ticket Stub Notches */
+.ticket-notch-left, .ticket-notch-right {
+  position: absolute;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background-color: var(--bg-paper);
+  border: 2px solid #0A0A0B;
+  box-sizing: border-box;
+  z-index: 10;
+}
+.ticket-notch-left {
+  left: -16px;
+}
+.ticket-notch-right {
+  right: -16px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-paper);
+  border-left: 2px solid #0A0A0B;
+}
+::-webkit-scrollbar-thumb {
+  background: #0A0A0B;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Selection */
+::selection {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,10 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ArrowUp, Sparkles, MessageCircle } from 'lucide-react';
+import { ArrowUp, Sparkles, Terminal } from 'lucide-react';
 
 const knowledgeBase = {
   skills: "Praise works with JavaScript, TypeScript, React.js, Next.js, Node.js, Express, PostgreSQL, Prisma ORM, Interledger Open Payments SDK, Kora API, Python, C++, C, Java, Firebase, Gemini 3 API, REST APIs, and Socket.io.",
   
-  projects: "Praise has built 10+ projects including:\n1. Afrizend — Pan-African freelance marketplace on Kora API (3rd runner-up Kora Hackathon)\n2. Paylance — Cross-border escrow with AI milestone verification on ILP (2nd place Interledger Hackathon)\n3. MyNoteQuest — AI-powered study battles & anime explainers (1,000+ active beta users)\n4. OyaSpray — Real-time digital money spraying on Interledger Testnet\n5. Webphinix — High-converting web platform for small businesses\n6. CampusSecure / Lost & Found System — Item search & auth with PostgreSQL\n7. Flip Card Memory Game — Interactive browser game\n8. Blog Platform — MDX & code syntax highlighting\n9. Couchd Cinema — TMDB API trailer platform\n10. Portfolio Website — React + Vite Apple redesign",
+  projects: "Praise has built 10+ projects including:\n1. Afrizend — Pan-African freelance marketplace on Kora API (3rd runner-up Kora Hackathon)\n2. Paylance — Cross-border escrow with AI milestone verification on ILP (2nd place Interledger Hackathon)\n3. MyNoteQuest — AI-powered study battles & anime explainers (1,000+ active beta users)\n4. OyaSpray — Real-time digital money spraying on Interledger Testnet\n5. Webphinix — High-converting web platform for small businesses\n6. CampusSecure / Lost & Found System — Item search & auth with PostgreSQL\n7. Flip Card Memory Game — Interactive browser game\n8. Blog Platform — MDX & code syntax highlighting\n9. Couchd Cinema — TMDB API trailer platform\n10. Portfolio Website — Creative maximalist overhaul",
   
   education: "Praise is a Computer Science undergraduate at Covenant University (Oct 2024 - Oct 2028), studying Data Structures, DBMS, and Systems Architecture.",
   
@@ -39,7 +39,7 @@ const getBotResponse = (question) => {
 
 const Chat = () => {
   const [messages, setMessages] = useState([
-    { text: "Hello! I am Praise's portfolio assistant. Ask me anything about his technical stack, hackathon awards, or engineering background.", isUser: false }
+    { text: "System initialized. I am Praise's terminal AI agent. Query me regarding full-stack architecture, hackathon awards, or technical stack.", isUser: false }
   ]);
   const [input, setInput] = useState('');
   const messagesEndRef = useRef(null);
@@ -59,43 +59,20 @@ const Chat = () => {
     
     setTimeout(() => {
       setMessages(prev => [...prev, { text: getBotResponse(text), isUser: false }]);
-    }, 350);
+    }, 300);
   };
 
   return (
-    <div 
-      style={{ 
-        maxWidth: '820px', 
-        margin: '0 auto',
-        backgroundColor: 'var(--color-canvas)',
-        border: '1px solid var(--color-hairline)',
-        borderRadius: 'var(--rounded-lg)',
-        padding: '32px',
-        boxSizing: 'border-box'
-      }}
-    >
-      {/* Header */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px', paddingBottom: '16px', borderBottom: '1px solid var(--color-hairline)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <div style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: 'var(--color-primary)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Sparkles size={18} />
-          </div>
-          <div>
-            <div style={{ fontSize: '17px', fontWeight: 600, letterSpacing: '-0.374px' }}>Portfolio AI Assistant</div>
-            <div style={{ fontSize: '13px', color: 'var(--color-ink-muted-48)' }}>Instant answers on experience, hackathons & code</div>
-          </div>
-        </div>
-      </div>
-
+    <div style={{ width: '100%' }}>
       {/* Messages stream */}
       <div 
         style={{ 
-          height: '340px', 
+          height: '350px', 
           overflowY: 'auto', 
           display: 'flex', 
           flexDirection: 'column', 
           gap: '14px', 
-          paddingRight: '6px',
+          paddingRight: '8px',
           marginBottom: '20px'
         }}
       >
@@ -109,19 +86,24 @@ const Chat = () => {
           >
             <div 
               style={{ 
-                maxWidth: '80%', 
-                padding: '12px 18px', 
-                borderRadius: '18px',
-                borderTopRightRadius: msg.isUser ? '4px' : '18px',
-                borderTopLeftRadius: msg.isUser ? '18px' : '4px',
-                backgroundColor: msg.isUser ? 'var(--color-primary)' : 'var(--color-canvas-parchment)',
-                color: msg.isUser ? '#ffffff' : 'var(--color-ink)',
-                fontSize: '15px',
-                lineHeight: '1.45',
+                maxWidth: '85%', 
+                padding: '14px 18px', 
+                borderRadius: 'var(--radius-md)',
+                backgroundColor: msg.isUser ? 'var(--accent-pink)' : 'rgba(255, 255, 255, 0.05)',
+                color: msg.isUser ? '#ffffff' : 'var(--text-primary)',
+                fontFamily: msg.isUser ? 'var(--font-heading)' : 'var(--font-mono)',
+                fontSize: '13.5px',
+                lineHeight: '1.6',
                 whiteSpace: 'pre-line',
-                border: msg.isUser ? 'none' : '1px solid var(--color-divider-soft)'
+                border: msg.isUser ? 'none' : '1px solid var(--border-subtle)',
+                boxShadow: msg.isUser ? '0 0 16px var(--accent-pink-glow)' : 'none'
               }}
             >
+              {!msg.isUser && (
+                <div style={{ color: 'var(--accent-pink)', fontSize: '11px', marginBottom: '6px', fontWeight: 700 }}>
+                  praises-agent://response
+                </div>
+              )}
               {msg.text}
             </div>
           </div>
@@ -130,7 +112,7 @@ const Chat = () => {
       </div>
 
       {/* Quick Questions Chips */}
-      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '16px' }}>
+      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '18px' }}>
         {[
           'Top 3 Projects',
           'Hackathon Awards',
@@ -141,36 +123,37 @@ const Chat = () => {
             key={q} 
             type="button"
             onClick={() => handleSend(q)}
-            className="filter-chip"
-            style={{ fontSize: '13px', padding: '6px 14px' }}
+            className="filter-pill"
+            style={{ fontSize: '11px', padding: '6px 14px' }}
           >
             {q}
           </button>
         ))}
       </div>
 
-      {/* Pill Input Form matching search-input spec */}
+      {/* Cyber Input Form */}
       <form 
         onSubmit={(e) => { e.preventDefault(); handleSend(input); }} 
-        style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
+        style={{ display: 'flex', alignItems: 'center', gap: '10px' }}
       >
         <input 
           type="text" 
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask a question about Praise's engineering work..." 
-          className="search-input-pill"
-          style={{ maxWidth: '100%' }}
+          placeholder="Query terminal (e.g. 'Tell me about the Interledger hackathon')..." 
+          className="search-input-cyber"
+          style={{ maxWidth: '100%', padding: '14px 20px', fontFamily: 'var(--font-mono)', fontSize: '13px' }}
         />
         <button 
           type="submit" 
-          className="btn-primary" 
+          className="btn-pink" 
           style={{ 
-            minHeight: '44px', 
-            width: '44px', 
+            minHeight: '48px', 
+            width: '48px', 
             padding: 0, 
-            borderRadius: '50%',
-            flexShrink: 0
+            borderRadius: 'var(--radius-pill)',
+            flexShrink: 0,
+            justifyContent: 'center'
           }}
           aria-label="Send query"
         >
