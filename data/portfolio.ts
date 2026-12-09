@@ -376,9 +376,9 @@ export const PORTFOLIO_DATA = {
   wins: [
     {
       id: 'win-1',
-      placement: '1ST PLACE WINNER',
-      title: 'Interledger Hackathon (Open Payments Conference)',
-      track: 'Paylance (For Visually Impaired People) — Accessible Financial Protocols',
+      placement: "WINNER · 700,000 GRANT · PEOPLE'S CHOICE",
+      title: 'Open Payments Hackathon 2026',
+      track: 'Paylance (For Visually Impaired People) — Voice-Driven Accessible Financial Protocols',
       date: '2026',
       location: 'Open Payments Conference',
       serialNumber: 'ILP-OPC-2026-01',
@@ -388,8 +388,8 @@ export const PORTFOLIO_DATA = {
     {
       id: 'win-2',
       placement: '2ND PLACE WINNER',
-      title: 'CU-NextGen Hackathon',
-      track: 'Paylance for Freelancers — AI-Verified Escrow & Cross-Border Settlements',
+      title: 'Interledger Hackathon (CU-NextGen)',
+      track: 'Paylance for Freelancers — 4-Person Team · AI-Verified Escrow & Cross-Border Settlements',
       date: '2026',
       location: 'Covenant University',
       serialNumber: 'CU-NG-2026-02',
@@ -398,9 +398,9 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'win-3',
-      placement: 'FINALIST',
-      title: 'Kora Hackathon',
-      track: 'Afrizend — Pan-African Freelance Wallet & Multi-Currency Routing',
+      placement: '3RD RUNNER-UP · FINALIST',
+      title: 'Kora Hackathon 2.0',
+      track: 'Afrizend — Pan-African Freelance Marketplace & Virtual Multi-Currency Wallets',
       date: '2026',
       location: 'Lagos, Nigeria',
       serialNumber: 'KORA-2026-FIN-03',

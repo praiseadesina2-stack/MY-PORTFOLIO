@@ -6,9 +6,10 @@ export default function Wins() {
   const stubs = [
     {
       num: 'WIN 01 · 2026',
+      badge: '700,000 GRANT',
       place: 'Winner',
-      title: 'Interledger Hackathon',
-      desc: 'Open Payments Conference — Paylance (for visually impaired people), accessible financial protocols',
+      title: "Open Payments Hackathon 2026 · People's Choice",
+      desc: "Paylance (for visually impaired people) — 700,000 grant, 1st Place & People's Choice Award",
       no: 'NO. 0001',
       bg: '#0A0A0B',
       color: '#FFFFFF',
@@ -19,9 +20,10 @@ export default function Wins() {
     },
     {
       num: 'WIN 02 · 2026',
+      badge: 'VERIFIED',
       place: '2nd place',
-      title: 'CU-NextGen Hackathon',
-      desc: 'Paylance for Freelancers — AI milestone escrow verification & cross-border settlements',
+      title: 'Interledger Hackathon (CU-NextGen)',
+      desc: 'Paylance for Freelancers — 4-person team, cross-border escrow & AI milestone verification',
       no: 'NO. 0002',
       bg: '#E3242B',
       color: '#FFFFFF',
@@ -32,9 +34,10 @@ export default function Wins() {
     },
     {
       num: 'WIN 03 · 2026',
-      place: 'Finalist (3rd runner-up)',
-      title: 'Kora Hackathon',
-      desc: 'Afrizend — Pan-African freelance multi-currency wallet & dynamic FX settlement engine',
+      badge: 'VERIFIED',
+      place: '3rd Runner-Up',
+      title: 'Kora Hackathon 2.0',
+      desc: 'Afrizend — Pan-African freelance marketplace on Kora API with virtual wallets & dynamic FX',
       no: 'NO. 0003',
       bg: '#FFFFFF',
       color: '#0A0A0B',
@@ -45,6 +48,7 @@ export default function Wins() {
     },
     {
       num: 'WIN 04 · 2025',
+      badge: 'VERIFIED',
       place: 'Finalist',
       title: 'Bank of America / SEO Africa',
       desc: 'Pan-African Technical Fellowship & Scholar Selection in High-Performance Technology',
@@ -106,12 +110,12 @@ export default function Wins() {
 
               {/* Main Ticket Area */}
               <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between relative">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <span className="m text-[10px] tracking-[0.08em] font-bold opacity-80 uppercase">
                     {stub.num}
                   </span>
-                  <span className="m text-[9px] tracking-widest font-bold px-2 py-0.5 border border-current rounded">
-                    VERIFIED
+                  <span className="m text-[9px] tracking-widest font-bold px-2 py-0.5 border border-current rounded whitespace-nowrap">
+                    {stub.badge}
                   </span>
                 </div>
 
