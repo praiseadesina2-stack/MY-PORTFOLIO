@@ -137,13 +137,18 @@ export default function About() {
     },
     {
       tag: 'FOUNDER',
-      role: 'Product Developer & Studio Lead',
-      company: 'NoteQuest & BBP Studio · EdTech & Creative Sites',
+      role: 'Studio Lead',
+      company: 'BBP Studio · Creative Portfolio Sites',
+    },
+    {
+      tag: 'Product Developer',
+      role: 'Product Developer',
+      company: 'NoteQuest · EdTech',
     },
     {
       tag: 'CAMPUS',
-      role: 'Campus Ambassador (Tenkobo)',
-      company: 'Kronerland AS (Norway) · Covenant University',
+      role: 'Campus Ambassador (Tenkobo) & Cowrywise',
+      company: 'Kronerland AS (Norway) · Covenant University, Cowrywise',
     },
   ];
 
@@ -153,7 +158,7 @@ export default function About() {
       className="py-24 md:py-32 px-6 md:px-12 bg-[#EFECE6] drafting-grid border-b-2 border-[#0A0A0B] select-none"
     >
       <div className="max-w-[1344px] mx-auto">
-        
+
         {/* Section Header */}
         <div className="flex items-center gap-5 mb-14">
           <span className="m text-[11px] tracking-[0.08em] font-bold text-[#0A0A0B]">
@@ -167,11 +172,11 @@ export default function About() {
 
         {/* 3-Column Desktop Grid */}
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-14 items-start">
-          
+
           {/* Left Column: Figma Bounding Box (In Vibrant Full Color) */}
           <div className="w-full lg:w-[380px] flex-none flex flex-col items-center lg:items-start gap-4">
             <div className="relative w-full max-w-[340px] sm:max-w-[380px] h-[440px] sm:h-[500px] border-[1.5px] border-[#E3242B] p-2 bg-[#EFECE6] brutal-shadow group">
-              
+
               {/* 8 Figma Square Resize Handles */}
               <span className="absolute -left-[5px] -top-[5px] w-2.5 h-2.5 bg-white border border-[#E3242B] z-10" />
               <span className="absolute left-[calc(50%-5px)] -top-[5px] w-2.5 h-2.5 bg-white border border-[#E3242B] z-10" />
@@ -215,7 +220,7 @@ export default function About() {
 
             {/* Handwritten Caption */}
             <div className="h text-2xl lg:text-[26px] leading-tight text-[#0A0A0B] text-center lg:text-left mt-2">
-              ↑ me, shipping at 2am<br />
+              ↑ I look good in suits :)  <br />
               <span className="text-neutral-500 text-lg sm:text-xl font-normal">
                 (artist&apos;s impression)
               </span>
@@ -233,11 +238,11 @@ export default function About() {
             </p>
 
             <p className="m text-sm lg:text-[15px] leading-[1.65] text-neutral-600 m-0">
-              I&apos;m a second-year Computer Science student at Covenant University — a frontend developer by habit, full-stack by ambition. I like building products that students and freelancers actually use.
+              Some call me course rep. I&apos;m a third-year Computer Science student at Covenant University — a Software Engineer; full-stack by demand, frontend by habit. I like building products that people actually love to use because it solves their daily problems.
             </p>
 
             <p className="m text-sm lg:text-[15px] leading-[1.65] text-neutral-600 m-0">
-              Right now I&apos;m interning as a full-stack developer at Codveda Technologies, shipping product at NoteQuest, and running BBP — a small studio that builds portfolio sites for professionals and creatives.
+              Right now I&apos;m interning as a full-stack developer at Codveda Technologies, shipping product at NoteQuest, and running BBP(Built by Praise) — a small studio that builds portfolio sites for professionals and creatives.
             </p>
 
             {/* Education Box */}
@@ -253,14 +258,14 @@ export default function About() {
                 Covenant University · Ota, Nigeria · Class of 2028
               </span>
               <span className="m self-start px-3.5 py-1.5 bg-[#0A0A0B] text-white rounded-full text-[11px] font-bold tracking-[0.06em] mt-1">
-                CGPA [4.57 / 5.0]
+                CGPA [** / 5.0]
               </span>
             </div>
           </div>
 
           {/* Right Column: Skills & Experience */}
           <div className="w-full lg:w-[400px] flex-none flex flex-col gap-9">
-            
+
             {/* Skills: 4x2 Cards with Language Logos Filling the Boxes (matching media_1795526082988_d14ba736.jpg) */}
             <div className="flex flex-col gap-3.5">
               <h3 className="d text-2xl lg:text-[30px] text-[#0A0A0B] m-0">

@@ -4,7 +4,7 @@ import React from 'react';
 
 export default function MarqueeDivider() {
   return (
-    <section className="relative h-[220px] bg-[#EFECE6] overflow-hidden select-none">
+    <section className="relative h-[150px] md:h-[160px] bg-[#EFECE6] overflow-hidden select-none -mt-1">
       
       {/* Black Ribbon with Exact Ripped Paper Polygon Clip-Path */}
       <div
@@ -12,7 +12,7 @@ export default function MarqueeDivider() {
           clipPath:
             'polygon(0 10%,3% 2%,6% 11%,9% 3%,12% 12%,15% 2%,18% 10%,21% 3%,24% 11%,27% 2%,30% 10%,33% 3%,36% 12%,39% 2%,42% 10%,45% 3%,48% 11%,51% 2%,54% 10%,57% 3%,60% 12%,63% 2%,66% 10%,69% 3%,72% 11%,75% 2%,78% 10%,81% 3%,84% 12%,87% 2%,90% 10%,93% 3%,96% 11%,100% 4%,100% 92%,96% 98%,92% 90%,88% 98%,84% 91%,80% 99%,76% 90%,72% 98%,68% 91%,64% 99%,60% 90%,56% 98%,52% 91%,48% 99%,44% 90%,40% 98%,36% 91%,32% 99%,28% 90%,24% 98%,20% 91%,16% 99%,12% 90%,8% 98%,4% 91%,0 97%)',
         }}
-        className="absolute -left-10 -right-10 top-[40px] h-[140px] bg-[#0A0A0B] -rotate-2 flex items-center overflow-hidden z-10"
+        className="absolute -left-10 -right-10 top-0 h-[140px] md:h-[150px] bg-[#0A0A0B] -rotate-2 flex items-center overflow-hidden z-10"
       >
         <div className="flex whitespace-nowrap animate-marquee">
           {/* Loop 1 */}

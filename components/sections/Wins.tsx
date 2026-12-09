@@ -6,7 +6,7 @@ export default function Wins() {
   const stubs = [
     {
       num: 'WIN 01 · 2026',
-      place: '1st place 🏆',
+      place: 'Winner',
       title: 'Interledger Hackathon',
       desc: 'Open Payments Conference — Paylance (for visually impaired people), accessible financial protocols',
       no: 'NO. 0001',
@@ -19,7 +19,7 @@ export default function Wins() {
     },
     {
       num: 'WIN 02 · 2026',
-      place: '2nd place 🥈',
+      place: '2nd place',
       title: 'CU-NextGen Hackathon',
       desc: 'Paylance for Freelancers — AI milestone escrow verification & cross-border settlements',
       no: 'NO. 0002',
@@ -32,7 +32,7 @@ export default function Wins() {
     },
     {
       num: 'WIN 03 · 2026',
-      place: 'Finalist 🎖️',
+      place: 'Finalist (3rd runner-up)',
       title: 'Kora Hackathon',
       desc: 'Afrizend — Pan-African freelance multi-currency wallet & dynamic FX settlement engine',
       no: 'NO. 0003',
@@ -41,18 +41,18 @@ export default function Wins() {
       shadow: '#0A0A0B',
       rot: '1.5deg',
       dashed: '#0A0A0B',
-      barcode: '#0A0A0B',
+      barcode: '#43434bff',
     },
     {
       num: 'WIN 04 · 2025',
-      place: 'Finalist & Scholar',
+      place: 'Finalist',
       title: 'Bank of America / SEO Africa',
       desc: 'Pan-African Technical Fellowship & Scholar Selection in High-Performance Technology',
       no: 'NO. 0004',
       bg: '#FFFFFF',
       color: '#0A0A0B',
       shadow: '#E3242B',
-      rot: '-1.5deg',
+      rot: '-1.0deg',
       dashed: '#0A0A0B',
       barcode: '#0A0A0B',
     },
