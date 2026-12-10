@@ -237,7 +237,7 @@ export const PORTFOLIO_DATA = {
       tags: ['React', 'Node.js', 'Kora API', 'PostgreSQL', 'Express', 'Tailwind'],
       liveUrl: 'https://afrizend.vercel.app',
       githubUrl: 'https://github.com/praiseadesina2-stack',
-      imageUrl: 'https://api.microlink.io/?url=https://afrizend.vercel.app&screenshot=true&meta=false&embed=screenshot.url',
+      imageUrl: '/projects/afrizend-desk.jpg',
       stickerText: 'KORA WINNER',
     },
     {

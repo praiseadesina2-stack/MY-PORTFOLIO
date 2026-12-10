@@ -97,8 +97,8 @@ const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     url: 'afrizend.vercel.app',
     liveUrl: 'https://afrizend.vercel.app/',
     ctaLabel: 'EXPERIENCE AFRIZEND DEMO',
-    deskImg: '/projects/afrizend-desk.png',
-    mobImg: '/projects/afrizend-desk.png',
+    deskImg: '/projects/afrizend-desk.jpg',
+    mobImg: '/projects/afrizend-desk.jpg',
     kpis: [
       { val: '3RD', label: 'RUNNER-UP · KORA HACKATHON 2.0' },
       { val: 'KORA', label: 'PAYMENT GATEWAY API' },
@@ -149,7 +149,7 @@ const CATALOG_PROJECTS: CatalogProject[] = [
     liveUrl: 'https://afrizend.vercel.app/',
     desc: 'Pan-African freelance marketplace on the Kora API with virtual multi-currency wallets and dynamic FX conversion. Awarded 3rd runner-up at Kora Hackathon 2.0.',
     tags: ['React', 'Node.js', 'Kora API', 'PostgreSQL'],
-    img: '/projects/afrizend-desk.png',
+    img: '/projects/afrizend-desk.jpg',
   },
   {
     id: 'cat-paylance',
@@ -288,9 +288,8 @@ export default function Work() {
             return (
               <div
                 key={proj.id}
-                className={`flex flex-col ${
-                  isReversed ? 'lg:flex-row-reverse' : 'lg:flex-row'
-                } gap-12 lg:gap-16 items-center`}
+                className={`flex flex-col ${isReversed ? 'lg:flex-row-reverse' : 'lg:flex-row'
+                  } gap-12 lg:gap-16 items-center`}
               >
                 {/* Visual Side: Browser Window with macOS Traffic Lights + Overlapping Mobile Phone */}
                 <div className="relative w-full lg:flex-[1.15] min-w-0 h-[360px] sm:h-[440px]">
@@ -379,9 +378,8 @@ export default function Work() {
 
                   {/* Overlapping Angled Mobile Phone Card */}
                   <div
-                    className={`absolute ${
-                      isReversed ? '-left-4 sm:-left-8' : '-right-4 sm:-right-8'
-                    } -bottom-3 w-[120px] sm:w-[145px] h-[240px] sm:h-[280px] box-border bg-[#0A0A0B] border-2 border-white rounded-[26px] shadow-[6px_6px_0px_#E3242B] overflow-hidden flex flex-col p-1.5 z-20 select-none group-hover:scale-105 transition-transform`}
+                    className={`absolute ${isReversed ? '-left-4 sm:-left-8' : '-right-4 sm:-right-8'
+                      } -bottom-3 w-[120px] sm:w-[145px] h-[240px] sm:h-[280px] box-border bg-[#0A0A0B] border-2 border-white rounded-[26px] shadow-[6px_6px_0px_#E3242B] overflow-hidden flex flex-col p-1.5 z-20 select-none group-hover:scale-105 transition-transform`}
                   >
                     <div className="w-10 h-2 bg-[#1C1C1F] rounded-full mx-auto my-1 flex-shrink-0" />
 
@@ -523,11 +521,10 @@ export default function Work() {
                     key={cat}
                     type="button"
                     onClick={() => setActiveCategory(cat)}
-                    className={`m px-3.5 py-2 rounded-full text-[10px] font-bold uppercase tracking-[0.08em] border-2 transition-all cursor-pointer ${
-                      isActive
+                    className={`m px-3.5 py-2 rounded-full text-[10px] font-bold uppercase tracking-[0.08em] border-2 transition-all cursor-pointer ${isActive
                         ? 'bg-[#E3242B] text-white border-white shadow-[3px_3px_0px_#FFFFFF]'
                         : 'bg-[#141416] text-neutral-300 border-[#3A3A3E] hover:border-white hover:text-white'
-                    }`}
+                      }`}
                   >
                     {cat} ({count})
                   </button>
